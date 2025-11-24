@@ -1,0 +1,467 @@
+/*  ===== MOBILE styles (reside at the top and are inherited by all devices) ===== */
+/*  ===== See tablet, desktop, and print @media queries at the bottom. */
+
+
+/*   ----- Imports  -----  */
+  /* Add fonts from the app's server 
+    @font-face {                
+      font-family: 'FontName';
+      src: url('FontName.woff2') format('woff2');
+    } 
+    ...or hosted services like Google Fonts 
+    @import url(//fonts.googleapis.com/css?family=Font+Name);
+  */
+
+  /* @import 'node_modules/modern-normalize/modern-normalize.css'; */
+        /* npm install modern-normalize
+          Resets elements for browser consistency.  
+          https://www.npmjs.com/package/modern-normalize
+        */         
+  
+  /* Component-specific stylesheets, if any. 
+    @import "component1.css";   
+  */
+
+  @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
+
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@900&family=Roboto+Mono&display=swap');
+
+  @import "~react-image-gallery/styles/css/image-gallery.css";
+
+/*   ----- Variables  -----  */
+:root {
+    --custom-color-white:antiquewhite;
+    --custom-color-dark:rgb(26, 71, 100);
+    --custom-color-medium:rgb(49, 94, 146);
+    --custom-color-light:rgb(173, 198, 226);
+    --custom-color-very-light: rgb(255, 227, 166);
+    --custom-color-highlight: aliceblue;
+
+    --custom-color-contrast:rgb(165, 71, 71);
+    --custom-color-transparent: hsla(22, 95%, 47%, 0.6);
+    --custom-color-table-light: rgb(255, 228, 201);
+    --custom-color-table-medium: rgb(249, 206, 163);
+    --custom-color-table-dark: hsl(22, 77%, 48%);
+    --custom-color-link: rgb(46, 116, 180);
+    --custom-color-link-dark: rgb(60, 34, 166);
+    --custom-critter-table-light: #f1eded;
+    --custom-critter-table-dark: #b1a9a9;
+    --custom-embellishment-name:;
+
+        --custom-color-background: hsla(34, 87%, 56%, 0.473);
+  }
+  
+  /*  ----- Viewport ----- elements inherited by all remaining elements ----- */
+  body {
+    background-color: var(--custom-color-light);
+    background-image: url('images/yellow-web-development-background.png');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: top left;
+    background-repeat: no-repeat;
+    color: var(--custom-color-dark);
+    font-family: 'Open Sans', 'Meriweather';
+    font-size: 18px;
+    margin: 0 auto;
+    padding: 5%;
+    max-width: 1200px;
+    min-width: 800px;
+  }
+  
+  /*  ----- Page layout blocks -----  */
+  header {
+    padding: 0.5em 2em;
+    width: max-content;
+    margin: 1.75em 0;
+    margin-right: 70%;
+    text-align: center;
+    background-color: var(--custom-color-medium);
+    color: var(--custom-color-light);
+    border-radius: 50px;
+  }
+  main {
+    padding: 2.5% 3% 2% 3%;
+    margin-top: 2em;
+    border-radius: 20px 20px 0 0;
+    background-color: var(--custom-color-background);
+  }
+  section {
+    background-color: var(--custom-color-very-light);
+    border-top: 3px solid var(--custom-color-transparent);
+    padding: 1em;
+  }
+    article {
+    border-top: 3px dotted var(--custom-color-medium);
+    padding: 10px;
+  }
+  
+  .App-article {
+    border: none;
+  }
+
+  .conceptsBorder {
+    border: 3px solid var(--custom-color-transparent);
+  }
+
+      #topic1 {}
+      #topic2 {}
+  div {}
+  aside {}
+  footer {
+    padding: 2em;
+    text-align: center;
+    background-color: var(--custom-color-transparent);
+    color: var(--custom-color-white);
+  }
+  
+  /* ----- Anchors ----- Text links */
+  a {
+    color: var(--custom-color-link)
+  }
+  a:link {}
+
+  a:hover {
+    color: var(--custom-color-link-dark)
+  }
+  a:active {
+    color: var(--custom-color-link-dark)
+  }
+  a:visited {}
+  
+  /*  ----- Navigation ----- Override text links for navigation only.  */
+  nav {
+    text-align: left;
+  }
+  nav a {
+    background-color: var(--custom-color-transparent);
+    color: var(--custom-color-white);
+    font-weight: 700;
+    border-radius: 20px;
+    margin: 20px;
+    padding: 20px;
+    text-decoration: none;
+  }
+  nav a:hover {
+    background-color: var(--custom-color-contrast);
+    color: var(--custom-color-dark);
+  }
+  nav a:active {
+    color: var(--custom-color-dark);
+  }
+  nav a:visited{}
+  
+  .samepage {
+    display:flex;
+    flex-wrap: wrap; 
+    justify-content:space-between; 
+    background-color: var(--custom-color-transparent);
+    border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+    margin: 0 20px;
+    text-align: center;
+  }
+  .samepage a {
+    color: var(--custom-color-white);
+    font-weight: 400;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 18px;
+    background-color: transparent;
+  }
+  .samepage a:hover {
+    color: var(--custom-color-contrast);
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  /*  -----  Typography  ----- */
+  p {}
+  br {}
+  ol, ul, dl {}
+  li {}
+  dt {}
+  dd {}
+  
+  h1, h2, h3, h4, h5, h6 {} 
+  h1 {
+    font-family: 'Roboto', 'Roboto Mono';
+  }
+  h2 {
+    font-family: 'Roboto', 'Roboto Mono';
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: 3px;
+    margin-bottom: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    width: max-content;
+    border-radius: 16px;
+    text-align: center;
+    background-color: var(--custom-color-medium);
+    color: var(--custom-color-light);
+  }
+  h3 {
+    font-family: 'Roboto', 'Roboto Mono';
+    text-align: center;
+  }
+  h4 {}
+  h5 {}
+  h6 {}
+  
+  abbr {}
+  acronym {}
+  address {}
+  blockquote {}
+    q {}
+    cite {}
+  em {}
+  hr {}
+  mark {}
+  s {}
+  span {}
+  strong {}
+  sub {}
+  sup {}
+  time {}
+  
+  /*  ----- Coding or instructional typography ----- */
+  pre {}
+  code {}
+  kbd {}
+  samp {}
+  var {}
+  del {} 
+  ins {}
+  
+  /*  ----- Table ----- */
+  table {
+    border: 3px solid var(--custom-color-transparent);
+    background-color: var(--custom-color-table-light);
+    margin-top: 1em;
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  caption {
+    background-color: var(--custom-color-transparent);
+    color: var(--custom-color-white);
+    padding: 1em;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+  thead {
+    font-family: 'Roboto', 'Roboto Mono';
+  }
+  tbody {
+    color: var(--custom-color-table-dark);
+  }
+  tfoot {}
+  tr {
+    color: var(--custom-color-table-dark);
+    font-size: 20px;
+  }
+    tr:nth-child(even) {
+      background-color: var(--custom-color-table-medium);
+    }
+  th {
+    border: 3px solid var(--custom-color-transparent);
+    border-right: 5px solid var(--custom-color-transparent);
+    border-left: 5px solid var(--custom-color-transparent);
+  }
+  td {
+    text-align: center;
+    border-right: 5px solid var(--custom-color-transparent);
+    border-left: 5px solid var(--custom-color-transparent);
+    border-top: 3px dotted var(--custom-color-transparent);
+  }
+    td:nth-child(1) {}
+
+  td input {
+    width: 100%;
+    margin: 10px;
+  }
+
+  colgroup {}
+  data {}
+  datalist {}
+
+  .orderTable td {
+    padding: 12px;
+  }
+
+  #critters {
+    border-collapse: collapse;
+  }
+  
+  #critters caption {
+    font-size: 1.2em;
+    font-weight: bold;
+  }
+  
+  #critters th {
+    background-color: var(--custom-critter-table-light);
+    padding: 10px;
+    text-align: center;
+    border: none;
+
+    border-bottom: 2px solid var(--custom-critter-table-dark);
+  }
+
+  #critters td {
+    border: none;
+    border-right: 2px dotted var(--custom-critter-table-dark);
+    padding: 5px;
+  }
+
+  #critters .createlog {
+    border-right: none;
+  }
+
+  #addedit {
+    font-size: .95em;
+  }
+
+  #species, #location, #date {
+    width: 80%;
+  }
+
+  #quantity {
+    width: 50%;
+  }
+  
+  /*  ----- Form ----- */
+  form, button, input, select, textarea {
+    font-family: 'Open Sans', 'Meriweather';
+    font-size: 1.1em;
+    color: var(--custom-color-contrast);
+  }
+  fieldset {
+    border: 3px solid var(--custom-color-medium);
+    background-color: var(--custom-color-highlight);
+    margin: 0 2% 2% 2%;
+    padding: 0 5% 3% 5%;
+  }
+  legend {
+    padding: 8px;
+    text-align: center;
+    background-color: var(--custom-color-medium);
+    color: var(--custom-color-light);
+    border-radius: 20px;
+  }
+  label {
+    display: block;
+    margin-top: 2%;
+    margin-bottom: 1%;
+    padding: 5px 0;
+  }
+  button {
+    align-self: right;
+  }
+    input {
+      padding: 1%;
+    }
+    output {}
+    meter {}
+    progress {}
+    select {
+      color: var(--custom-color-contrast);
+      padding: 0.5em 1em 0.5em 1em;
+    }
+      optgroup {}
+      option {}
+    textarea {
+      width: 600px;
+      height: 250px;
+      font-size: 1em;
+    }
+    :required {
+      border: 2px solid red;
+      border-radius: 5px;
+    }
+    label.required:after {
+      content:" *";
+      color:red;
+    }
+    ::placeholder {
+      color: var(--custom-color-transparent)
+    }
+
+  .centerButton {
+      text-align: center;
+  }
+
+  .rightButton {
+      text-align: right;
+  }
+
+  /* ----- Media ----- */
+  figure {}
+    figcaption {}
+    figure img {}
+  svg {}
+  picture {}
+    source {}
+  iframe {}
+  video {}
+  audio {}
+  embed {}
+  object {}
+  
+  /*  ----- Classes for alignment, positioning, widths, grids, embellishments, and animation -----  */
+  .gallery { 
+    /* display: flex;
+    flex-flow: row wrap; */
+  }
+  .gallery figure {
+    /* background-color: var(--custom-color-highlight);
+    width: 300px;
+    margin:1em;
+    border:2px double var(--custom-color-medium);
+    border-radius: 10px; */
+  }
+  .gallery img {
+    /* width:100%;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px; */
+  }
+  .gallery figcaption {
+    /* display: block;
+    text-align: center;
+    color: var(--custom-color-dark);
+    padding:3px;
+    padding: 1em; */
+  }
+  
+  .floatright {}
+  .floatleft {}
+  .center-middle {}
+  
+  .ten {}
+  .twenty {}
+  .thirty {}
+  .forty {}
+  .fifty {}
+  .sixty {}
+  .seventy {}
+  .eighty {}
+  
+  .radius {}
+  .circle {}
+  .boxshadow {}
+  .tshadow {} 
+  .gradient {}
+  .shape {}
+  
+  @keyframes App-logo {}
+  
+  /*   ===== TABLET  media query overrides mobile styles ===== */
+  @media all and (min-width: 600px) {}
+  
+  /*   ===== DESKTOP  media query overrides mobile and tablet styles ===== */
+  @media all and (min-width: 1080px) {}
+  
+  /*   ===== PRINT  media query overrides previous styles =====  */
+  @media print {}

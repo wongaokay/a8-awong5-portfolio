@@ -1,0 +1,83 @@
+### CREATE five documents.
+POST http://localhost:3000/critters HTTP/1.1
+content-type: application/json
+
+{
+    "species": "Bird",
+    "location": "Backyard",
+    "quantity": 1,
+    "date": "2-2-2023"
+}
+
+
+### CREATE 2
+POST http://localhost:3000/critters HTTP/1.1
+content-type: application/json
+
+{
+    "species": "Eternal Sunshine Of The Spotless Mind",
+    "location": 2004,
+    "date": "Arabic"
+}
+
+### CREATE 3
+POST http://localhost:3000/critters HTTP/1.1
+content-type: application/json
+
+{
+    "species": "High Fidelity",
+    "location": 2000,
+    "date": "French"
+}
+
+### CREATE 4
+POST http://localhost:3000/critters HTTP/1.1
+content-type: application/json
+
+{
+    "species": "Anchorman",
+    "location": 2004,
+    "date": "Korean"
+}
+
+### CREATE 5
+POST http://localhost:3000/critters HTTP/1.1
+content-type: application/json
+
+{
+    "species": "Parasite",
+    "location": 2019,
+    "date": "Korean"
+}
+
+
+### RETRIEVE all documents.
+GET http://localhost:3000/critters HTTP/1.1
+
+
+
+### RETRIEVE a document by its ID.
+### Replace the following ID with one that exists in the collection.
+GET http://localhost:3000/critters/648a24550bbed4e0405f9523 HTTP/1.1
+
+
+### UPDATE one document's location, by ID.
+### Replace the id in the following request with one that exists
+### and update the species, location, and/or date:
+PUT http://localhost:3000/critters/648a4f883f4b35ca04e03ea1 HTTP/1.1
+content-type: application/json
+
+{
+    "species": "Sorry to Bother You",
+    "location": "2016",
+    "quantity": 3,
+    "date": "2-8-2023"
+}
+
+### DELETE by ID (no response provided)
+DELETE http://localhost:3000/critters/648a4c19e583f805f2fff6ac HTTP/1.1
+
+
+### DELETEs ALL documents!
+DELETE http://localhost:3000/critters/ HTTP/1.1
+
